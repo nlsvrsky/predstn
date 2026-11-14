@@ -6,6 +6,9 @@ def unexpec_resp_mse(x, rwds, responses):
     hyp_resps = f*(rwds**.5 / (rwds**.5 + sigma**.5))
     return np.mean((responses - hyp_resps)**2)
 
+def unexpec_resp(sigma, f, rwds):
+    return f*(rwds**.5 / (rwds**.5 + sigma**.5))
+
 def out_sub_mse(E, sigma, f, cues, rwds, responses):
     # error for output subtraction fit
     sub_resps = f*(rwds**.5 / (rwds**.5 + sigma**.5)) - E*cues

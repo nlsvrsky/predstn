@@ -174,8 +174,12 @@ def wrap_simulate_sousa(args, psth, plot=False, retrieve=False, cue_only=False, 
         return yhats_retrieve, error
     return error
 
-def wrap_simulate_eshel(args, testcue=1, testrwd_dur=0):
-    tau3, sigma3, tauE3, tauS3, m, w1, w2, w3, w4, scale_rwd, b, br = args
+def wrap_simulate_eshel(args, testcue=1, testrwd_dur=0, baseline=True):
+    if baseline:
+        tau3, sigma3, tauE3, tauS3, m, w1, w2, w3, w4, scale_rwd, b, br = args # if baseline, else b = br = 0 and const_b as in wrap_sousa
+    else:
+        tau3, sigma3, tauE3, tauS3, m, w1, w2, w3, w4, scale_rwd, const_b = args 
+        b = br = 0
 
     # initialize
     dt = 4
@@ -195,6 +199,8 @@ def wrap_simulate_eshel(args, testcue=1, testrwd_dur=0):
     stim[4, rwd_onset:rwd_offset] = 1 
     r3 = simulate(stim, predW, tau3=tau3, sigma3=sigma3, tauE3=tauE3, tauS3=tauS3, dt=dt, T=T, b=b, br=br) 
     yhat = m*r3
+    if not baseline:
+        yhat += const_b
 
     return np.array(yhat)
             
